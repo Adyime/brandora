@@ -1,0 +1,405 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Clean White Light Mode Theme */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 4%;
+
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 4%;
+
+    /* Electric Blue as primary */
+    --primary: 220 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Vivid Red */
+    --secondary: 0 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Safety Orange - main accent */
+    --accent: 25 100% 50%;
+    --accent-foreground: 0 0% 0%;
+
+    /* Bright Yellow */
+    --warning: 50 100% 50%;
+    --warning-foreground: 0 0% 0%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 40%;
+
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+    --ring: 220 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Electric palette */
+    --electric-blue: 220 100% 50%;
+    --vivid-red: 0 100% 50%;
+    --safety-orange: 25 100% 50%;
+    --bright-yellow: 50 100% 50%;
+    --cobalt-blue: 215 100% 40%;
+
+    /* Glow effects for light mode */
+    --glow-blue: 0 8px 30px hsl(220 100% 50% / 0.3);
+    --glow-red: 0 8px 30px hsl(0 100% 50% / 0.3);
+    --glow-orange: 0 8px 30px hsl(25 100% 50% / 0.3);
+    --glow-yellow: 0 8px 30px hsl(50 100% 50% / 0.3);
+
+    /* Shadow colors for cards */
+    --shadow-blue: 0 8px 40px hsl(220 100% 50% / 0.25);
+    --shadow-red: 0 8px 40px hsl(0 100% 50% / 0.25);
+    --shadow-orange: 0 8px 40px hsl(25 100% 50% / 0.25);
+    --shadow-yellow: 0 8px 40px hsl(50 100% 50% / 0.25);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 4%;
+    --sidebar-primary: 220 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 96%;
+    --sidebar-accent-foreground: 0 0% 4%;
+    --sidebar-border: 0 0% 88%;
+    --sidebar-ring: 220 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Satoshi', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Clash Display', sans-serif;
+  }
+}
+
+@layer components {
+  /* Subtle noise texture for light mode */
+  .noise-overlay {
+    position: absolute;
+    inset: 0;
+    opacity: 0.015;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  /* Light gray geometric grid for neo-brutalism */
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(to right, hsl(0 0% 0% / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(0 0% 0% / 0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+  }
+
+  /* Glassmorphism card for light mode */
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border-2 border-foreground/10 rounded-2xl shadow-lg;
+  }
+
+  /* Gradient text - Orange highlight */
+  .gradient-text {
+    color: hsl(var(--safety-orange));
+  }
+
+  .gradient-text-blue {
+    color: hsl(var(--electric-blue));
+  }
+
+  /* Solid CTA button - Vivid Red with hover to Orange */
+  .cta-button {
+    @apply relative overflow-hidden px-10 py-5 rounded-full font-bold transition-all duration-300;
+    background: hsl(var(--vivid-red));
+    color: white;
+    box-shadow: var(--glow-red);
+    will-change: transform, box-shadow;
+  }
+
+  .cta-button:hover {
+    background: hsl(var(--safety-orange));
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: var(--glow-orange), 0 20px 50px hsl(var(--safety-orange) / 0.3);
+  }
+
+  /* Neon glow button - Blue */
+  .neon-button {
+    @apply relative overflow-hidden px-8 py-4 rounded-full font-semibold transition-all duration-300;
+    background: hsl(var(--electric-blue));
+    color: white;
+    box-shadow: var(--glow-blue);
+    will-change: transform, box-shadow;
+  }
+
+  .neon-button:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 40px hsl(var(--electric-blue) / 0.4), 0 15px 50px hsl(var(--electric-blue) / 0.2);
+  }
+
+  /* Magnetic hover effect */
+  .magnetic-hover {
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+  }
+
+  /* Marquee animation */
+  .marquee {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    gap: 2rem;
+  }
+
+  .marquee-content {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-around;
+    gap: 2rem;
+    min-width: 100%;
+    animation: scroll 30s linear infinite;
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% - 2rem)); }
+  }
+
+  /* Floating animation */
+  .float {
+    animation: float 6s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(5deg); }
+  }
+
+  /* Service card - White bg with black border, colored shadow on hover */
+  .service-card {
+    @apply relative overflow-hidden rounded-3xl p-8 transition-all duration-300;
+    background: hsl(var(--background));
+    border: 2px solid hsl(var(--foreground));
+    transform-style: preserve-3d;
+    will-change: transform, box-shadow;
+  }
+
+  .service-card:hover {
+    border-color: hsl(var(--foreground));
+  }
+
+  /* Service card color shadows */
+  .service-card-red:hover {
+    box-shadow: var(--shadow-red);
+  }
+
+  .service-card-blue:hover {
+    box-shadow: var(--shadow-blue);
+  }
+
+  .service-card-orange:hover {
+    box-shadow: var(--shadow-orange);
+  }
+
+  .service-card-yellow:hover {
+    box-shadow: var(--shadow-yellow);
+  }
+
+  /* Stats card */
+  .stats-card {
+    @apply relative p-8 rounded-2xl overflow-hidden;
+    background: hsl(var(--card));
+    border: 2px solid hsl(var(--foreground));
+  }
+
+  /* Process step connecting line */
+  .process-line {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, hsl(var(--electric-blue)), hsl(var(--safety-orange)));
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+
+  /* Team card */
+  .team-card {
+    @apply relative overflow-hidden rounded-3xl;
+    background: hsl(var(--card));
+    border: 2px solid hsl(var(--border));
+  }
+
+  .team-card:hover .team-overlay {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .team-overlay {
+    @apply absolute inset-0 flex flex-col justify-end p-6 transition-all duration-500;
+    background: linear-gradient(0deg, hsl(var(--background)) 0%, transparent 100%);
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  /* Testimonial card */
+  .testimonial-card {
+    @apply relative p-8 rounded-3xl;
+    background: hsl(var(--card));
+    border: 2px solid hsl(var(--border));
+  }
+
+  /* Case study card */
+  .case-study-card {
+    @apply relative overflow-hidden rounded-3xl cursor-pointer;
+    background: hsl(var(--card));
+    border: 2px solid hsl(var(--border));
+  }
+
+  .case-study-card:hover .case-study-image {
+    transform: scale(1.1);
+  }
+
+  .case-study-image {
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    @apply w-6 h-10 rounded-full border-2 border-foreground/30 flex justify-center;
+  }
+
+  .scroll-indicator::before {
+    content: '';
+    @apply w-1 h-2 bg-accent rounded-full mt-2;
+    animation: scroll-indicator 1.5s ease-in-out infinite;
+  }
+
+  @keyframes scroll-indicator {
+    0%, 100% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(12px); opacity: 0.3; }
+  }
+
+  /* Background shapes - solid colors */
+  .bg-shape {
+    @apply absolute rounded-full;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .bg-shape-red {
+    background: hsl(var(--vivid-red) / 0.15);
+  }
+
+  .bg-shape-orange {
+    background: hsl(var(--safety-orange) / 0.15);
+  }
+
+  .bg-shape-yellow {
+    background: hsl(var(--bright-yellow) / 0.2);
+  }
+
+  .bg-shape-blue {
+    background: hsl(var(--electric-blue) / 0.12);
+  }
+
+  /* Color block sections */
+  .section-electric-blue {
+    background: hsl(var(--electric-blue));
+  }
+
+  .section-vivid-red {
+    background: hsl(var(--vivid-red));
+  }
+
+  .section-safety-orange {
+    background: hsl(var(--safety-orange));
+  }
+
+  .section-bright-yellow {
+    background: hsl(var(--bright-yellow));
+  }
+
+  /* Counter animation */
+  .counter {
+    @apply tabular-nums;
+  }
+
+  /* Highlight text with solid underlines */
+  .highlight-orange {
+    color: hsl(var(--safety-orange));
+  }
+
+  .highlight-blue {
+    color: hsl(var(--electric-blue));
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 6px;
+    text-decoration-color: hsl(var(--electric-blue));
+  }
+
+  /* Card hover with colored pop shadow */
+  .card-pop-red:hover {
+    box-shadow: 8px 8px 0 hsl(var(--vivid-red));
+    transform: translate(-4px, -4px);
+  }
+
+  .card-pop-blue:hover {
+    box-shadow: 8px 8px 0 hsl(var(--electric-blue));
+    transform: translate(-4px, -4px);
+  }
+
+  .card-pop-orange:hover {
+    box-shadow: 8px 8px 0 hsl(var(--safety-orange));
+    transform: translate(-4px, -4px);
+  }
+
+  .card-pop-yellow:hover {
+    box-shadow: 8px 8px 0 hsl(var(--bright-yellow));
+    transform: translate(-4px, -4px);
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
